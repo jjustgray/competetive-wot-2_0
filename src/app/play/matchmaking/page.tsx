@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import MatchmakingButton from "@/widgets/shared-components/MatchmakingButton";
-import RulesPanel from "@/widgets/shared-components/RulesPanel";
 import TeamPanel from "@/widgets/team-panel/TeamPanel";
 import TeamChat from "@/widgets/team-panel/TeamChat";
+import MatchOptions from "@/entities/match/components/MatchOptions";
 
 export default function MatchmakingPage() {
     const [isOpen, setIsOpen] = useState(false)
@@ -19,7 +19,11 @@ export default function MatchmakingPage() {
                 <div className="flex justify-between items-end pt-2">
                     <TeamChat />
 
-                    <div className="flex flex-col items-end gap-2">
+                    <div className={`
+                        flex flex-col items-end gap-2
+                        transition-transform duration-300
+                        ${isOpen ? "-translate-x-90" : "translate-x-0"}
+                    `}>
                         <button
                             onClick={() => setIsOpen(prev => !prev)}
                             className="bg-gray-700 text-white px-2 py-1 rounded"
@@ -34,13 +38,13 @@ export default function MatchmakingPage() {
             {/* Надо добавить смещение кнопок снизу при открытии меню, сделать небольшое меню */}
             <div
                 className={`
-                    absolute top-0 right-0 h-full w-[150]
+                    absolute top-[-50] right-0 h-screen w-[350]
                     bg-black/90 border-l border-gray-700
                     transition-transform duration-300
                     ${isOpen ? "translate-x-0" : "translate-x-full"}
                 `}
             >
-                <RulesPanel />
+                <MatchOptions />
             </div>
         </div>
     );
