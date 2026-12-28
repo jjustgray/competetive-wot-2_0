@@ -9,7 +9,7 @@ export default function MapsSelector() {
     <div className="flex flex-col gap-2 h-full">
       <h3 className="font-semibold text-lg">Карты</h3>
 
-      <div className="grid grid-col gap-1 h-90 overflow-y-scroll">
+      <div className="flex flex-col gap-2 overflow-y-auto">
         {MAPS.map((m) => (
           <MapCard key={m.id} {...m} />
         ))}
